@@ -14,4 +14,9 @@ class Course extends Model
         'difficulty',
         'is_active',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
