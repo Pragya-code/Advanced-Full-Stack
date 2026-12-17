@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 class CourseController extends Controller
@@ -20,6 +21,25 @@ class CourseController extends Controller
         return view('course.list', [
             'courses' => $courses,
         ]);
+    }
+
+    // Workshop 5: Search courses using Fetch API
+    public function search(Request $request)
+    {
+        $user = $request->user();
+
+        $search = $request->input('search', '');
+
+        $query = $user->role === 'admin'
+            ? Course::query()
+            : $user->courses();
+
+        $courses = $query
+            ->where('name', 'LIKE', '%' . $search . '%')
+            ->latest()
+            ->get();
+
+        return response()->json($courses);
     }
 
     public function create()

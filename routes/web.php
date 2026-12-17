@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\AuthController;
@@ -25,6 +26,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
+    // Workshop 5: Course search route
+    Route::get('/courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
+
+    // Workshop 5: Student data route
+    Route::get('/students/data', [StudentController::class, 'data'])
+        ->name('students.data');
+
+    // Existing resource routes
     Route::resource('courses', CourseController::class);
     Route::resource('students', StudentController::class);
 });
